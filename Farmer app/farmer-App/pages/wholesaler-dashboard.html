@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wholesaler Dashboard - Farmer's Market</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashboard">
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <img src="../images/logo.webp" alt="Farmer's Market" class="logo">
+            <h2>Wholesaler Dashboard</h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="active" data-section="overview">
+                <a href="#overview"><i class="fas fa-home"></i> Overview</a>
+            </li>
+            <li data-section="purchases">
+                <a href="#purchases"><i class="fas fa-shopping-cart"></i> Purchases</a>
+            </li>
+            <li data-section="inventory">
+                <a href="#inventory"><i class="fas fa-box"></i> Inventory</a>
+            </li>
+            <li data-section="suppliers">
+                <a href="#suppliers"><i class="fas fa-truck"></i> Suppliers</a>
+            </li>
+            <li data-section="profile">
+                <a href="#profile"><i class="fas fa-user"></i> Profile</a>
+            </li>
+            <li>
+                <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="dashboard-content">
+        <header class="dashboard-header">
+            <div class="header-search">
+                <input type="text" placeholder="Search...">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="header-right">
+                <div class="notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </div>
+                <div class="user-info">
+                    <img src="../images/dil.png" alt="User" class="avatar">
+                    <span class="user-name">Dilkhush Kumar</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Overview Section -->
+        <section id="overview" class="dashboard-section active">
+            <h2>Dashboard Overview</h2>
+            <div class="stats-grid">
+                <div class="stats-card">
+                    <i class="fas fa-shopping-cart"></i>
+                    <div class="stats-info">
+                        <h3>Total Purchases</h3>
+                        <p id="totalPurchases">0</p>
+                    </div>
+                </div>
+                <div class="stats-card">
+                    <i class="fas fa-box"></i>
+                    <div class="stats-info">
+                        <h3>Inventory Items</h3>
+                        <p id="inventoryItems">0</p>
+                    </div>
+                </div>
+                <div class="stats-card">
+                    <i class="fas fa-truck"></i>
+                    <div class="stats-info">
+                        <h3>Active Suppliers</h3>
+                        <p id="activeSuppliers">0</p>
+                    </div>
+                </div>
+                <div class="stats-card">
+                    <i class="fas fa-rupee-sign"></i>
+                    <div class="stats-info">
+                        <h3>Total Spent</h3>
+                        <p id="totalSpent">₹0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-container">
+                <div class="chart-card">
+                    <h3>Purchase History</h3>
+                    <canvas id="purchaseChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Top Suppliers</h3>
+                    <canvas id="suppliersChart"></canvas>
+                </div>
+            </div>
+
+            <div class="recent-activity">
+                <h3>Recent Activity</h3>
+                <div class="activity-list" id="recentActivity">
+                    <!-- Activity items will be loaded dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Purchases Section -->
+        <section id="purchases" class="dashboard-section">
+            <div class="section-header">
+                <h2>Purchase Management</h2>
+                <button class="add-btn" onclick="showAddPurchaseModal()">
+                    <i class="fas fa-plus"></i> New Purchase
+                </button>
+            </div>
+
+            <div class="filter-bar">
+                <div class="search-box">
+                    <input type="text" placeholder="Search purchases...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="filters">
+                    <select id="statusFilter">
+                        <option value="">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                    <select id="dateFilter">
+                        <option value="">All Time</option>
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Purchase ID</th>
+                            <th>Date</th>
+                            <th>Supplier</th>
+                            <th>Items</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="purchasesTableBody">
+                        <!-- Purchases will be loaded dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Inventory Section -->
+        <section id="inventory" class="dashboard-section">
+            <div class="section-header">
+                <h2>Inventory Management</h2>
+                <div class="header-actions">
+                    <button class="secondary-btn" onclick="exportInventory()">
+                        <i class="fas fa-download"></i> Export
+                    </button>
+                    <button class="add-btn" onclick="showAddInventoryModal()">
+                        <i class="fas fa-plus"></i> Add Item
+                    </button>
+                </div>
+            </div>
+
+            <div class="inventory-grid" id="inventoryGrid">
+                <!-- Inventory items will be loaded dynamically -->
+            </div>
+        </section>
+
+        <!-- Suppliers Section -->
+        <section id="suppliers" class="dashboard-section">
+            <div class="section-header">
+                <h2>Supplier Management</h2>
+                <button class="add-btn" onclick="showAddSupplierModal()">
+                    <i class="fas fa-plus"></i> Add Supplier
+                </button>
+            </div>
+
+            <div class="suppliers-grid" id="suppliersGrid">
+                <!-- Suppliers will be loaded dynamically -->
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="dashboard-section">
+            <h2>Profile Settings</h2>
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-image">
+                        <img src="../images/dil.png" alt="Profile" id="profileImage">
+                        <label for="imageUpload" class="image-upload-label">
+                            <i class="fas fa-camera"></i>
+                        </label>
+                        <input type="file" id="imageUpload" hidden>
+                    </div>
+                    <div class="profile-info">
+                        <h3 id="profileName">Dilkhush Kumar</h3>
+                        <p id="profileEmail">wholesaler@gmail.com</p>
+                    </div>
+                </div>
+
+                <form id="profileForm" class="profile-form">
+                    <div class="form-group">
+                        <label>Business Name</label>
+                        <input type="text" id="businessName" value="Dilkhush's Wholesale">
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Number</label>
+                        <input type="tel" id="phone" value="+91 9693263939">
+                    </div>
+                    <div class="form-group">
+                        <label>Business Address</label>
+                        <textarea id="address">Dalsingsarai, Bihar</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>GST Number</label>
+                        <input type="text" id="gstNumber" value="27AAPFU0939F1ZV">
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="save-btn">Save Changes</button>
+                        <button type="button" class="cancel-btn">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/wholesaler-dashboard.js"></script>
+</body>
+</html> 

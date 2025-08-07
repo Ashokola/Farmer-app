@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Basic page setup -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Farmer's Market</title>
+
+    <!-- Link to our CSS files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/products.css">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <!-- ... (similar to index.html) ... -->
+    </nav>
+
+    <!-- Main Content -->
+    <main class="products-container">
+        <!-- Filters Section -->
+        <aside class="filters-section">
+            <h3>Filters</h3>
+            
+            <!-- Category Filter -->
+            <div class="filter-group">
+                <h4>Categories</h4>
+                <div class="checkbox-group">
+                    <label>
+                        <input type="checkbox" value="vegetables"> Vegetables
+                    </label>
+                    <label>
+                        <input type="checkbox" value="fruits"> Fruits
+                    </label>
+                    <label>
+                        <input type="checkbox" value="grains"> Grains
+                    </label>
+                    <label>
+                        <input type="checkbox" value="dairy"> Dairy
+                    </label>
+                </div>
+            </div>
+
+            <!-- Price Range Filter -->
+            <div class="filter-group">
+                <h4>Price Range</h4>
+                <div class="price-range">
+                    <input type="range" id="priceRange" min="0" max="1000" step="10">
+                    <div class="price-inputs">
+                        <input type="number" id="minPrice" placeholder="Min">
+                        <span>to</span>
+                        <input type="number" id="maxPrice" placeholder="Max">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rating Filter -->
+            <div class="filter-group">
+                <h4>Rating</h4>
+                <div class="star-rating">
+                    <label>
+                        <input type="radio" name="rating" value="4">
+                        <span>⭐⭐⭐⭐ & up</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="rating" value="3">
+                        <span>⭐⭐⭐ & up</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="rating" value="2">
+                        <span>⭐⭐ & up</span>
+                    </label>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Products Grid -->
+        <section class="products-grid">
+            <!-- Search and Sort -->
+            <div class="products-header">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search products...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <div class="sort-options">
+                    <select id="sortBy">
+                        <option value="popular">Most Popular</option>
+                        <option value="newest">Newest First</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Products List -->
+            <div id="productsList" class="products-list">
+                <!-- Products will be loaded here dynamically -->
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="prev-page">Previous</button>
+                <div class="page-numbers">
+                    <button class="active">1</button>
+                    <button>2</button>
+                    <button>3</button>
+                </div>
+                <button class="next-page">Next</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Product Modal Template -->
+    <template id="productModal">
+        <div class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <div class="product-details">
+                    <div class="product-images">
+                        <img src="" alt="Product Image" class="main-image">
+                        <div class="thumbnail-images">
+                            <!-- Thumbnail images will be loaded here -->
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h2 class="product-title"></h2>
+                        <div class="product-meta">
+                            <span class="product-price"></span>
+                            <span class="product-rating"></span>
+                        </div>
+                        <p class="product-description"></p>
+                        <div class="product-actions">
+                            <div class="quantity-selector">
+                                <button class="decrease">-</button>
+                                <input type="number" value="1" min="1">
+                                <button class="increase">+</button>
+                            </div>
+                            <button class="add-to-cart">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Link to our JavaScript files -->
+    <script src="js/products.js"></script>
+</body>
+</html> 

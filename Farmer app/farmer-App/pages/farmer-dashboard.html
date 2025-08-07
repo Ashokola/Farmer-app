@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Dashboard - Farmer's Market</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashboard">
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <img src="../images/logo.webp" alt="Farmer's Market" class="logo">
+            <h2>Farmer Dashboard</h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="active" data-section="overview">
+                <a href="#overview"><i class="fas fa-home"></i> Overview</a>
+            </li>
+            <li data-section="myproducts">
+                <a href="#myproducts"><i class="fas fa-box"></i> My Products</a>
+            </li>
+            <li data-section="orders">
+                <a href="#orders"><i class="fas fa-shopping-cart"></i> Orders</a>
+            </li>
+            <li data-section="earnings">
+                <a href="#earnings"><i class="fas fa-coins"></i> Earnings</a>
+            </li>
+            <li data-section="profile">
+                <a href="#profile"><i class="fas fa-user"></i> Profile</a>
+            </li>
+            <li>
+                <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="dashboard-content">
+        <header class="dashboard-header">
+            <div class="header-search">
+                <input type="text" placeholder="Search...">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="header-right">
+                <div class="notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </div>
+                <div class="user-info">
+                    <img src="../images/ola.png" alt="User" class="avatar">
+                    <span class="user-name">Happy</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Overview Section -->
+        <section id="overview" class="dashboard-section active">
+            <h2>Dashboard Overview</h2>
+            <div class="stats-grid">
+                <div class="stats-card">
+                    <i class="fas fa-box"></i>
+                    <div class="stats-info">
+                        <h3>Total Products</h3>
+                        <p id="totalProducts">0</p>
+                    </div>
+                </div>
+                <div class="stats-card">
+                    <i class="fas fa-shopping-cart"></i>
+                    <div class="stats-info">
+                        <h3>Active Orders</h3>
+                        <p id="activeOrders">0</p>
+                    </div>
+                </div>
+                <div class="stats-card">
+                    <i class="fas fa-rupee-sign"></i>
+                    <div class="stats-info">
+                        <h3>Total Earnings</h3>
+                        <p id="totalEarnings">₹0</p>
+                    </div>
+                </div>
+                <div class="stats-card">
+                    <i class="fas fa-users"></i>
+                    <div class="stats-info">
+                        <h3>Total Customers</h3>
+                        <p id="totalCustomers">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-container">
+                <div class="chart-card">
+                    <h3>Sales Overview</h3>
+                    <canvas id="salesChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Top Products</h3>
+                    <canvas id="productsChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- My Products Section -->
+        <section id="myproducts" class="dashboard-section">
+            <h2>My Products</h2>
+            <div class="section-header">
+                <button class="add-product-btn" onclick="showAddProductModal()">
+                    <i class="fas fa-plus"></i> Add New Product
+                </button>
+                <div class="filters">
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="vegetables">Vegetables</option>
+                        <option value="fruits">Fruits</option>
+                        <option value="grains">Grains</option>
+                    </select>
+                    <select id="sortBy">
+                        <option value="name">Sort by Name</option>
+                        <option value="price">Sort by Price</option>
+                        <option value="stock">Sort by Stock</option>
+                    </select>
+                </div>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded dynamically -->
+            </div>
+        </section>
+
+        <!-- Orders Section -->
+        <section id="orders" class="dashboard-section">
+            <h2>Orders Management</h2>
+            <div class="orders-filters">
+                <input type="text" placeholder="Search orders...">
+                <select>
+                    <option value="">All Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="processing">Processing</option>
+                    <option value="shipped">Shipped</option>
+                    <option value="delivered">Delivered</option>
+                </select>
+            </div>
+            <div class="table-responsive">
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Products</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTableBody">
+                        <!-- Orders will be loaded dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Earnings Section -->
+        <section id="earnings" class="dashboard-section">
+            <h2>Earnings Overview</h2>
+            <div class="earnings-summary">
+                <div class="earnings-card">
+                    <h3>Today's Earnings</h3>
+                    <p class="amount" id="todayEarnings">₹0</p>
+                </div>
+                <div class="earnings-card">
+                    <h3>This Week</h3>
+                    <p class="amount" id="weekEarnings">₹0</p>
+                </div>
+                <div class="earnings-card">
+                    <h3>This Month</h3>
+                    <p class="amount" id="monthEarnings">₹0</p>
+                </div>
+            </div>
+            <div class="earnings-chart">
+                <canvas id="earningsChart"></canvas>
+            </div>
+            <div class="recent-transactions">
+                <h3>Recent Transactions</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Date</th>
+                                <th>Customer</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsTableBody">
+                            <!-- Transactions will be loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="dashboard-section">
+            <h2>Profile Settings</h2>
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-image">
+                        <img src="../images/ola.png" alt="Profile" id="profileImage">
+                        <label for="imageUpload" class="image-upload-label">
+                            <i class="fas fa-camera"></i>
+                        </label>
+                        <input type="file" id="imageUpload" hidden>
+                    </div>
+                    <div class="profile-info">
+                        <h3 id="profileName">Happy</h3>
+                        <p id="profileEmail">happy123@gmail.com</p>
+                    </div>
+                </div>
+                <form id="profileForm" class="profile-form">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="fullName" value="Happy">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="phone" value="+91 9950380085">
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <textarea id="address">Rajasthan, Jaipur District</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Farm Details</label>
+                        <textarea id="farmDetails">60 acres of mixed crops</textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="save-btn">Save Changes</button>
+                        <button type="button" class="cancel-btn">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add Product Modal -->
+    <div id="addProductModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeAddProductModal()">&times;</span>
+            <h2>Add New Product</h2>
+            <form id="addProductForm">
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" id="productName" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="productCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="vegetables">Vegetables</option>
+                        <option value="fruits">Fruits</option>
+                        <option value="grains">Grains</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Price (₹)</label>
+                    <input type="number" id="productPrice" required>
+                </div>
+                <div class="form-group">
+                    <label>Stock Quantity</label>
+                    <input type="number" id="productStock" required>
+                </div>
+                <div class="form-group">
+                    <label>Product Image</label>
+                    <input type="file" id="productImage" accept="image/*">
+                </div>
+                <div class="form-actions">
+                    <button type="submit">Add Product</button>
+                    <button type="button" onclick="closeAddProductModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/farmer-dashboard.js"></script>
+</body>
+</html> 
